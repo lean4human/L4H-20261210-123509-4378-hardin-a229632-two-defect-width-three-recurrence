@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123509-4378-hardin-a229632-two-defect-width-three-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, colour the cells of an $n\\times 3$ array with labels in $\\{0,1,2\\}$. Use bonds between $(i,j)$ and $(i,j+1)$, between $(i,j)$ and $(i+1,j+1)$, and between $(i,j+1)$ and $(i+1,j)$ whenever both cells lie in the array. A bond is a mistake if its two cells have the same label.\n\nScan the cells row by row from left to right, starting with the top row. The labels, in order of first appearance, must form an initial segment of $0,1,2$. Let $a(n)$ count the arrays satisfying this rule and having exactly two mistakes.\n\nDoes the following recurrence hold for every integer $n\\ge 8$?\n\n$$\na(n)=15a(n-1)-81a(n-2)+185a(n-3)-162a(n-4)+60a(n-5)-8a(n-6).\n$$",
+          "title": "Hardin’s OEIS A229632 recurrence for two-defect three-colour strips of width three",
+          "value": "The recurrence determines the two-defect count at every greater strip length from earlier counts, without enumerating the arrays at that length."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，用 $\\{0,1,2\\}$ 中的标号给 $n\\times 3$ 阵列的格子着色。只在下列格子对之间连边，并要求两个格子都在阵列内：$(i,j)$ 与 $(i,j+1)$，$(i,j)$ 与 $(i+1,j+1)$，以及 $(i,j+1)$ 与 $(i+1,j)$。一条边的两个端点同色时，计作一次错误。\n\n从顶行开始逐行扫描，每行从左到右。各标号按首次出现的先后次序，必须构成 $0,1,2$ 的一个初始段。令 $a(n)$ 为满足这条规则且恰有两次错误的阵列数。\n\n以下递推式是否对每个整数 $n\\ge 8$ 成立？\n\n$$\na(n)=15a(n-1)-81a(n-2)+185a(n-3)-162a(n-4)+60a(n-5)-8a(n-6).\n$$",
+          "title": "Hardin 的 OEIS A229632 递推：三列三色条带恰有两条同色边",
+          "value": "该递推可由较短条带的计数得到任意更长条带恰有两条同色边的着色数，省去对该长度阵列的枚举。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229632, first FORMULA line, “Empirical: a(n) = 15*a(n-1) -81*a(n-2) +185*a(n-3) -162*a(n-4) +60*a(n-5) -8*a(n-6) for n>7.” The sequence name and OFFSET specify the array count and indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited on the OEIS entry. TrureTuring contributors proved the recurrence for the literal array count in D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229632Strip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "eecd73088d9d759778150fed7c8d920b48971282",
+        "sha256": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb"
+      },
+      "state": "preparing",
+      "target_digest": "f88c9a3bbb0b8f385860af7d29f1b2bb7f88f4d8eefb073c987654f91173571c"
+    }
+  }
 }
