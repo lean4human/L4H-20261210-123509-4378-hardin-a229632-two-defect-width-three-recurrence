@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With one row the domain has exactly three cells, and colours that do not occur remain available labels.",
+      "clause": "array-and-colours",
+      "conclusion": "Each admissible colouring contributes one element to the filtered finite set of functions defining the sequence value.",
+      "definitions": "A cell is an element of Fin n × Fin 3 and its label is an element of Fin 3, corresponding to 0, 1 or 2.",
+      "dependencies": "The ambient array space uses Fin, the function type and Finset.univ from Mathlib, with no upstream proof import.",
+      "hypotheses": "The row count is positive in the OEIS definition, and every count used in the target has at least two rows.",
+      "nonvacuity": "The one-row colouring 000 belongs to this array space and gives exactly two equal-colour horizontal bonds.",
+      "quantifiers": "For every positive row count n in the source, the count ranges over every function from the full array of cells to the colour set.",
+      "scope_and_credit": "The width and colour alphabet come from the sequence NAME in the OEIS entry credited to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single row has two horizontal bonds and zero crossed bonds. The last row has no following row and the last column has no following column.",
+      "clause": "bonds-and-boundary",
+      "conclusion": "The first row contributes its horizontal pairs, and each next row contributes its horizontal pairs and the four crossed pairs to the previous row exactly once.",
+      "definitions": "The horizontal pairs have columns (0,1) and (1,2). For consecutive rows the antidiagonal pairs (1,0) and (2,1) and their swapped pairs form between.",
+      "dependencies": "The relevant local definitions are horizontal, antidiagonal, between, tailDefects and defects, with finite pairs and the row list supplied by Mathlib.",
+      "hypotheses": "The row list traverses successive in-range rows and the column pairs arise from Fin 2 inside Fin 3, implementing free boundaries.",
+      "nonvacuity": "At height two the first adjacent row pair contributes four crossed bonds in addition to the four horizontal bonds.",
+      "quantifiers": "For every row and adjacent column pair there is one horizontal bond, and for every consecutive row pair there are two directions of crossed bond per adjacent column pair.",
+      "scope_and_credit": "The horizontal, diagonal and antidiagonal convention is fixed by the OEIS NAME and is described explicitly in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one row the two horizontal bonds exhaust the possible mistakes. With more rows, each consecutive pair adds four candidate bonds.",
+      "clause": "two-mistakes",
+      "conclusion": "The count includes an array exactly when its total number of monochromatic bonds is two and its label order is canonical.",
+      "definitions": "The equality r e.1 = t e.2 compares the labels in the indicated rows and columns, and the filter cardinality counts equal-label bonds.",
+      "dependencies": "The exact-budget check uses local bondDefects and defects, finite-set filtering and equality of elements of Fin 3.",
+      "hypotheses": "The filter in a requires the sum of horizontal and crossed equal-label counts to equal two, with the canonical condition applied jointly.",
+      "nonvacuity": "The one-row array 000 has both horizontal bonds monochromatic, so the requirement of exactly two mistakes is attainable.",
+      "quantifiers": "For each colouring the function bondDefects checks every bond in the given finite set for agreement of the endpoint labels.",
+      "scope_and_credit": "Exactly two mistakes is a defining condition in Hardin’s sequence NAME, and the endpoint-equality meaning is explicit in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of every nonempty canonical array has label 0. A colouring using only 0, or only 0 and 1, may meet the order rule.",
+      "clause": "canonical-order",
+      "conclusion": "The list of first appearances is an initial segment of 0, 1, 2 in increasing order, as required by the OEIS sequence NAME.",
+      "definitions": "The order is lifted along finProdFinEquiv to the row-major enumeration, so a prior cell is in an earlier row or earlier in the same row.",
+      "dependencies": "The local Canonical predicate receives the strict order from the Mathlib constructor LinearOrder.lift' and the equivalence finProdFinEquiv used with its injectivity proof.",
+      "hypotheses": "A smaller label must occur before the first occurrence of each used larger label. Labels greater than all used labels may be absent.",
+      "nonvacuity": "The first row 001 followed by rows 101 uses labels 0 then 1 and has a valid first-appearance order for every height at least two.",
+      "quantifiers": "For every cell i and label b smaller than the label of i, the predicate requires an earlier cell j whose label is b.",
+      "scope_and_credit": "The first-appearance convention is Hardin’s row-major 0..2 condition, with the allowance for unused colours explicit in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS index begins at one. Lean also defines a at zero through its finite function space, with no use of that argument in the recurrence.",
+      "clause": "literal-count",
+      "conclusion": "The resulting natural number is precisely the literal number of colourings in the manuscript and the OEIS sequence NAME.",
+      "definitions": "The local definition converts the array function into an ordered row list for bond counting while applying Canonical to the same array function.",
+      "dependencies": "The formal count uses the finite array type, Finset.univ.filter, the local horizontal and crossed bond sets, and the lifted canonical order.",
+      "hypotheses": "Both exactly two monochromatic bonds and canonical first appearances must hold for each element of the filtered finite set.",
+      "nonvacuity": "At height at least two, take first row 001 and all remaining rows 101. The first horizontal bond and first downward-right bond from its left endpoint give the two mistakes.",
+      "quantifiers": "For each n, a n takes the cardinality after testing the two predicates on every colouring of the n-row strip.",
+      "scope_and_credit": "The sequence counts arrays satisfying Hardin’s normalization. The fixed TrureTuring result also states its recurrence in terms of a literal filtered count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the left-hand index is 8 and the last predecessor is 2. The scope includes no instance at height 7.",
+      "clause": "index-range",
+      "conclusion": "The quantifiers address the same set of heights, and the predecessor heights follow from the identical shift in each term.",
+      "definitions": "The map t ↦ t + 8 parametrizes the set of integer heights at least 8 with inverse n ↦ n − 8.",
+      "dependencies": "This index correspondence uses elementary natural and integer arithmetic. The target uses only additions of nonnegative indices.",
+      "hypotheses": "The source threshold n > 7 is the lower bound on the index. The target has already incorporated this bound through the shifted argument.",
+      "nonvacuity": "The natural t = 0 instantiates the universal target, and for every natural t all the predecessor indices refer to actual positive strip heights.",
+      "quantifiers": "The manuscript asks for the identity at every integer n at least 8, and the target quantifies over every natural number t.",
+      "scope_and_credit": "The threshold comes from Hardin’s empirical formula for n > 7. The later pinned result uses the same shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 8 the argument list is 8, 7, 6, 5, 4, 3, 2. Signed arithmetic preserves the three subtractions at this and every later height.",
+      "clause": "integer-recurrence",
+      "conclusion": "The coefficient sequence on a(n−1) through a(n−6) is 15, −81, 185, −162, 60, −8 with left side a(n), matching the first empirical FORMULA verbatim in meaning.",
+      "definitions": "The natural-number values of a are used in a signed integer expression with the left-hand term explicitly coerced to ℤ.",
+      "dependencies": "The target uses Mathlib integer operations and the local count. The separate proof candidate invokes HardinA229632Strip.result at the fixed TrureTuring revision.",
+      "hypotheses": "Each term applies the same width-three, canonical, exact-two-defect count at its respective positive height.",
+      "nonvacuity": "The source lists integer sequence values and t = 0 already gives an instance of the signed relation among actual counts.",
+      "quantifiers": "A single equality is asserted for every t in the target and for every height n at least 8 in the manuscript.",
+      "scope_and_credit": "The first empirical recurrence is credited through Hardin’s entry. The formal proof is credited to TrureTuring contributors, and Mathar is credited for the second formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aea98a2c483316a15f4106bb7f2181ee7e1451d8906e2cadcc67b3098069f54a",
+  "repository": "lean4human/L4H-20261210-123509-4378-hardin-a229632-two-defect-width-three-recurrence",
+  "reviewer_operation": "site-review-l6yVStieNp_K1EVpy4VyGX6tYRAuhsKGRoHw6NxLPyg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement and Definitions and assumptions spell out the OEIS NAME and OFFSET and ask exactly what the first empirical FORMULA asserts. The seven clauses jointly cover array dimensions and labels, free horizontal and crossed bonds, equality of bond endpoints and the exact defect budget, first-appearance order with absent colours allowed, the literal count, the range and every signed term of the integer identity. The second FORMULA line is separately attributed to R. J. Mathar and states a generating-function identity.",
+  "source_digest": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb",
+  "target_id": "proposition"
+}

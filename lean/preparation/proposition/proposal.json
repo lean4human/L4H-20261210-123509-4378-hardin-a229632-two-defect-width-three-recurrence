@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, colour the cells of an $n\\times 3$ array with labels in $\\{0,1,2\\}$.",
+      "id": "array-and-colours",
+      "lean_fragment": "Finset.univ.filter fun A : Fin n × Fin 3 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use bonds between $(i,j)$ and $(i,j+1)$, between $(i,j)$ and $(i+1,j+1)$, and between $(i,j+1)$ and $(i+1,j)$ whenever both cells lie in the array.",
+      "id": "bonds-and-boundary",
+      "lean_fragment": "def HardinA229632.horizontal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.castSucc, j.succ)\n\n/-- The antidiagonal bonds from one row to the next. -/\ndef HardinA229632.antidiagonal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.succ, j.castSucc)\n\n/-- The four crossed bonds between consecutive rows. -/\ndef HardinA229632.between : Finset (Fin 3 × Fin 3) :=\n  HardinA229632.antidiagonal ∪ HardinA229632.antidiagonal.image Prod.swap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond is a mistake if its two cells have the same label.",
+      "id": "two-mistakes",
+      "lean_fragment": "(E.filter fun e => r e.1 = t e.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Scan the cells row by row from left to right, starting with the top row. The labels, in order of first appearance, must form an initial segment of $0,1,2$.",
+      "id": "canonical-order",
+      "lean_fragment": "∀ i b, b < P i → ∃ j, j < i ∧ P j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the arrays satisfying this rule and having exactly two mistakes.",
+      "id": "literal-count",
+      "lean_fragment": "def HardinA229632.antidiagonal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.succ, j.castSucc)\n\n/-- The four crossed bonds between consecutive rows. -/\ndef HardinA229632.between : Finset (Fin 3 × Fin 3) :=\n  HardinA229632.antidiagonal ∪ HardinA229632.antidiagonal.image Prod.swap\n\nabbrev HardinA229632.Row (q k : ℕ) := Fin k → Fin q\n\n/-- Count the bonds whose endpoint colours agree. -/\ndef HardinA229632.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : HardinA229632.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229632.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229632.Row q k → List (HardinA229632.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    HardinA229632.bondDefects V r t + HardinA229632.bondDefects H t t +\n      HardinA229632.tailDefects H V t ts\n\ndef HardinA229632.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229632.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229632.bondDefects H r r + HardinA229632.tailDefects H V r rs\n\n/-- Every smaller colour must occur before a given colour first appears. -/\ndef HardinA229632.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count row-major canonical colourings with exactly two monochromatic bonds. -/\ndef HardinA229632.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 3 → Fin 3 =>\n    @HardinA229632.Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229632.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 3 → Fin 3 =>\n    HardinA229632.defects HardinA229632.horizontal HardinA229632.between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@HardinA229632.Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\ge 8$?",
+      "id": "index-range",
+      "lean_fragment": "∀ t : ℕ,\n    (HardinA229632.a (t + 8) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=15a(n-1)-81a(n-2)+185a(n-3)-162a(n-4)+60a(n-5)-8a(n-6).",
+      "id": "integer-recurrence",
+      "lean_fragment": "(HardinA229632.a (t + 8) : ℤ) =\n      15 * HardinA229632.a (t + 7) - 81 * HardinA229632.a (t + 6) +\n      185 * HardinA229632.a (t + 5) - 162 * HardinA229632.a (t + 4) +\n      60 * HardinA229632.a (t + 3) - 8 * HardinA229632.a (t + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eecd73088d9d759778150fed7c8d920b48971282",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the literal count with free boundaries and asks for the integer recurrence at every height at least eight.",
+      "credit": "OEIS A229632 credits R. H. Hardin on 27 September 2013 and labels its first formula empirical. TrureTuring contributors supplied the fixed formal proof of that recurrence.",
+      "motivation": "A recurrence for the literal count of three-column colourings with exactly two mistakes allows longer strips to be counted from shorter ones.",
+      "statement": "For each positive integer $n$, colour the cells of an $n\\times 3$ array with labels in $\\{0,1,2\\}$. Use bonds between $(i,j)$ and $(i,j+1)$, between $(i,j)$ and $(i+1,j+1)$, and between $(i,j+1)$ and $(i+1,j)$ whenever both cells lie in the array. A bond is a mistake if its two cells have the same label.\n\nScan the cells row by row from left to right, starting with the top row. The labels, in order of first appearance, must form an initial segment of $0,1,2$. Let $a(n)$ count the arrays satisfying this rule and having exactly two mistakes.\n\nDoes the following recurrence hold for every integer $n\\ge 8$?\n\n$$\na(n)=15a(n-1)-81a(n-2)+185a(n-3)-162a(n-4)+60a(n-5)-8a(n-6).\n$$",
+      "title": "Hardin’s OEIS A229632 recurrence for two-defect three-colour strips of width three"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标按自由边界定义实际计数，询问递推等式是否对所有至少为八的行数成立，等式两边均在整数中计算。",
+      "credit": "OEIS A229632 的条目署名为 R. H. Hardin，日期为 2013 年 9 月 27 日，FORMULA 首行标为经验公式。该递推的固定形式化证明归功于 TrureTuring 贡献者。",
+      "motivation": "若三列条带恰有两条同色边的着色数满足该递推，就能用较短条带的计数求较长条带的计数。",
+      "statement": "对每个正整数 $n$，用 $\\{0,1,2\\}$ 中的标号给 $n\\times 3$ 阵列的格子着色。只在下列格子对之间连边，并要求两个格子都在阵列内：$(i,j)$ 与 $(i,j+1)$，$(i,j)$ 与 $(i+1,j+1)$，以及 $(i,j+1)$ 与 $(i+1,j)$。一条边的两个端点同色时，计作一次错误。\n\n从顶行开始逐行扫描，每行从左到右。各标号按首次出现的先后次序，必须构成 $0,1,2$ 的一个初始段。令 $a(n)$ 为满足这条规则且恰有两次错误的阵列数。\n\n以下递推式是否对每个整数 $n\\ge 8$ 成立？\n\n$$\na(n)=15a(n-1)-81a(n-2)+185a(n-3)-162a(n-4)+60a(n-5)-8a(n-6).\n$$",
+      "title": "Hardin 的 OEIS A229632 递推：三列三色条带恰有两条同色边"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123509-4378-hardin-a229632-two-defect-width-three-recurrence",
+  "review_scope": {
+    "boundary_cases": "There are two horizontal bonds per row and four diagonal bonds per adjacent pair of rows. At n = 8 the recurrence uses a(7) down to a(2), and the count is defined from n = 1.",
+    "correspondence": {
+      "conclusion": "For n at least 8 the target asserts the signed integer equality with consecutive lag coefficients 15, −81, 185, −162, 60 and −8.",
+      "correspondence": "Writing n as t + 8 with t natural indexes every admissible height once. The predecessor arguments are t + 7 down through t + 2, which equal n minus 1 down through n minus 6.",
+      "definitions": "The filtered finite function space represents arrays with n rows, three columns and labels 0 through 2. The bond definitions and row-major order implement the NAME clause directly.",
+      "hypotheses": "Both endpoints of each horizontal or crossed bond lie in the strip. The filter requires exactly two equal-colour bonds and permits colours absent from the initial segment of labels.",
+      "reviewer": "site-review-l6yVStieNp_K1EVpy4VyGX6tYRAuhsKGRoHw6NxLPyg",
+      "scope": "This target is the first FORMULA assertion for width three and exactly two mistakes. The second FORMULA line credits R. J. Mathar with a distinct empirical generating-function assertion.",
+      "source_statement": "The OEIS A229632 NAME defines the count, OFFSET gives first index 1, and the first FORMULA line states the empirical recurrence for n greater than 7."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the count and proposition locally. The evidence of a proof is the TrureTuring result at the fixed revision and is cited through a separate solution file.",
+    "domains": "Rows are indexed by Fin n and columns and colours by Fin 3. Finite-set cardinalities are natural numbers and the recurrence terms are interpreted as integers.",
+    "nonvacuity": "The recurrence quantifier includes t = 0. A one-row array 000 has exactly two horizontal mistakes, and for each larger height the first row 001 followed by rows 101 has exactly two mistakes.",
+    "preparer": "site-publication-eecd73088d9d759778150fed7c8d920b48971282",
+    "reviewer": "site-review-l6yVStieNp_K1EVpy4VyGX6tYRAuhsKGRoHw6NxLPyg",
+    "source_sha256": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb",
+    "target_digest": "f88c9a3bbb0b8f385860af7d29f1b2bb7f88f4d8eefb073c987654f91173571c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229632, first FORMULA line, “Empirical: a(n) = 15*a(n-1) -81*a(n-2) +185*a(n-3) -162*a(n-4) +60*a(n-5) -8*a(n-6) for n>7.” The sequence name and OFFSET specify the array count and indexing.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited on the OEIS entry. TrureTuring contributors proved the recurrence for the literal array count in D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229632Strip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "eecd73088d9d759778150fed7c8d920b48971282",
+    "sha256": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb"
+  },
+  "source_digest": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb",
+  "sources": {
+    "README.md": {
+      "sha256": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The two horizontal bonds of a row. -/\ndef HardinA229632.horizontal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.castSucc, j.succ)\n\n/-- The antidiagonal bonds from one row to the next. -/\ndef HardinA229632.antidiagonal : Finset (Fin 3 × Fin 3) :=\n  Finset.univ.image fun j : Fin 2 => (j.succ, j.castSucc)\n\n/-- The four crossed bonds between consecutive rows. -/\ndef HardinA229632.between : Finset (Fin 3 × Fin 3) :=\n  HardinA229632.antidiagonal ∪ HardinA229632.antidiagonal.image Prod.swap\n\nabbrev HardinA229632.Row (q k : ℕ) := Fin k → Fin q\n\n/-- Count the bonds whose endpoint colours agree. -/\ndef HardinA229632.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : HardinA229632.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229632.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229632.Row q k → List (HardinA229632.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    HardinA229632.bondDefects V r t + HardinA229632.bondDefects H t t +\n      HardinA229632.tailDefects H V t ts\n\ndef HardinA229632.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229632.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229632.bondDefects H r r + HardinA229632.tailDefects H V r rs\n\n/-- Every smaller colour must occur before a given colour first appears. -/\ndef HardinA229632.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count row-major canonical colourings with exactly two monochromatic bonds. -/\ndef HardinA229632.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 3 → Fin 3 =>\n    @HardinA229632.Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229632.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 3 → Fin 3 =>\n    HardinA229632.defects HardinA229632.horizontal HardinA229632.between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@HardinA229632.Canonical (Fin n × Fin 3)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The OEIS A229632 recurrence at row counts t + 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (HardinA229632.a (t + 8) : ℤ) =\n      15 * HardinA229632.a (t + 7) - 81 * HardinA229632.a (t + 6) +\n      185 * HardinA229632.a (t + 5) - 162 * HardinA229632.a (t + 4) +\n      60 * HardinA229632.a (t + 3) - 8 * HardinA229632.a (t + 2)\n",
+    "state": "preparing",
+    "target_digest": "f88c9a3bbb0b8f385860af7d29f1b2bb7f88f4d8eefb073c987654f91173571c"
+  },
+  "target_id": "proposition"
+}

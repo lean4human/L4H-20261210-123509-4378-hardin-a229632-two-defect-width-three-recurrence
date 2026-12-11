@@ -24,6 +24,30 @@
           "value": "该递推可由较短条带的计数得到任意更长条带恰有两条同色边的着色数，省去对该长度阵列的枚举。"
         }
       },
+      "review": {
+        "boundary_cases": "There are two horizontal bonds per row and four diagonal bonds per adjacent pair of rows. At n = 8 the recurrence uses a(7) down to a(2), and the count is defined from n = 1.",
+        "correspondence": {
+          "conclusion": "For n at least 8 the target asserts the signed integer equality with consecutive lag coefficients 15, −81, 185, −162, 60 and −8.",
+          "correspondence": "Writing n as t + 8 with t natural indexes every admissible height once. The predecessor arguments are t + 7 down through t + 2, which equal n minus 1 down through n minus 6.",
+          "definitions": "The filtered finite function space represents arrays with n rows, three columns and labels 0 through 2. The bond definitions and row-major order implement the NAME clause directly.",
+          "hypotheses": "Both endpoints of each horizontal or crossed bond lie in the strip. The filter requires exactly two equal-colour bonds and permits colours absent from the initial segment of labels.",
+          "reviewer": "site-review-l6yVStieNp_K1EVpy4VyGX6tYRAuhsKGRoHw6NxLPyg",
+          "scope": "This target is the first FORMULA assertion for width three and exactly two mistakes. The second FORMULA line credits R. J. Mathar with a distinct empirical generating-function assertion.",
+          "source_statement": "The OEIS A229632 NAME defines the count, OFFSET gives first index 1, and the first FORMULA line states the empirical recurrence for n greater than 7."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the count and proposition locally. The evidence of a proof is the TrureTuring result at the fixed revision and is cited through a separate solution file.",
+        "domains": "Rows are indexed by Fin n and columns and colours by Fin 3. Finite-set cardinalities are natural numbers and the recurrence terms are interpreted as integers.",
+        "evidence": {
+          "audit_sha256": "6a13e13372397d0b6667ab0eeb407d28d891aa2a9d1e627c3d0acb4ea3323a0c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aea98a2c483316a15f4106bb7f2181ee7e1451d8906e2cadcc67b3098069f54a"
+        },
+        "nonvacuity": "The recurrence quantifier includes t = 0. A one-row array 000 has exactly two horizontal mistakes, and for each larger height the first row 001 followed by rows 101 has exactly two mistakes.",
+        "preparer": "site-publication-eecd73088d9d759778150fed7c8d920b48971282",
+        "reviewer": "site-review-l6yVStieNp_K1EVpy4VyGX6tYRAuhsKGRoHw6NxLPyg",
+        "source_sha256": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb",
+        "target_digest": "f88c9a3bbb0b8f385860af7d29f1b2bb7f88f4d8eefb073c987654f91173571c"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "eecd73088d9d759778150fed7c8d920b48971282",
         "sha256": "f13ddb7d5decd6b2833e26af0ef2df6a2666386b92ec50bca888fb8a3e88c5fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f88c9a3bbb0b8f385860af7d29f1b2bb7f88f4d8eefb073c987654f91173571c"
     }
   }
